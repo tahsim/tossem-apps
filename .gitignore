@@ -1,0 +1,13 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# macOS
+.DS_Store
+
+# XcodeGen output (generated from project.yml; regenerate with `xcodegen generate`)
+mic-bridge/MicBridge.xcodeproj/

@@ -1,0 +1,67 @@
+name: MicBridge
+options:
+  bundleIdPrefix: com.tossemapps
+  deploymentTarget:
+    macOS: "13.0"
+    iOS: "17.0"
+configs:
+  Debug: debug
+  Release: release
+targets:
+  MicBridgeMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: Mac
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tossemapps.micbridge.mac
+        PRODUCT_NAME: MicBridge
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        ENABLE_HARDENED_RUNTIME: NO
+    info:
+      path: Mac/Info.plist
+      properties:
+        LSUIElement: true
+        NSLocalNetworkUsageDescription: "MicBridge listens on your local network for audio streamed from the MicBridge iPhone app."
+        NSBonjourServices:
+          - _micbridge._tcp
+    entitlements:
+      path: Mac/MicBridgeMac.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+        com.apple.security.network.client: true
+        com.apple.security.network.server: true
+        com.apple.security.device.audio-input: true
+
+  MicBridgeiOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: iOS
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tossemapps.micbridge.ios
+        PRODUCT_NAME: MicBridge
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: iOS/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSMicrophoneUsageDescription: "MicBridge uses your iPhone's microphone and streams the audio to your Mac so you can use it as your computer's mic."
+        NSLocalNetworkUsageDescription: "MicBridge finds your Mac on the local network to stream microphone audio to it."
+        NSBonjourServices:
+          - _micbridge._tcp
+        UIBackgroundModes:
+          - audio
